@@ -1,0 +1,43 @@
+---
+const steps = [
+  {
+    num: "01",
+    title: "Audit & cadrage",
+    desc: "On commence par comprendre vos enjeux, vos outils existants et vos objectifs. Livrable : feuille de route priorisée.",
+  },
+  {
+    num: "02",
+    title: "Build itératif",
+    desc: "Développement en sprints courts avec points réguliers. Vous voyez le produit évoluer et pouvez orienter à chaque étape.",
+  },
+  {
+    num: "03",
+    title: "Livraison & autonomie",
+    desc: "Déploiement, documentation et transfert de compétences. Vous êtes autonome, je reste disponible.",
+  },
+];
+---
+<div id="process" class="border-y" style="border-color: var(--border); background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 50%, var(--bg) 100%)">
+  <div class="max-w-6xl mx-auto px-6 py-20">
+    <p class="text-[10px] font-bold uppercase tracking-[3px] text-[var(--sky-light)] mb-2 text-center">Process</p>
+    <h2 class="text-4xl font-extrabold tracking-tight mb-3 text-center">
+      Comment je <span class="text-gradient">travaille</span>
+    </h2>
+    <p class="text-[var(--text-muted)] text-sm mb-14 text-center">Un process simple et transparent, du brief à la livraison.</p>
+
+    <div class="grid md:grid-cols-3 divide-x" style="border-color: rgba(14,165,233,0.10)">
+      {steps.map(({ num, title, desc }, i) => (
+        <div class:list={["px-10", i === 0 && "pl-0", i === steps.length - 1 && "pr-0"]}>
+          <span
+            class="block text-6xl font-black leading-none mb-4"
+            style="background: linear-gradient(135deg, rgba(14,165,233,0.55), rgba(56,189,248,0.15)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text"
+          >
+            {num}
+          </span>
+          <h3 class="text-lg font-bold text-white mb-3">{title}</h3>
+          <p class="text-[var(--text-muted)] text-sm leading-relaxed">{desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
