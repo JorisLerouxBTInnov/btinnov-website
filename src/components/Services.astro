@@ -1,0 +1,47 @@
+---
+const services = [
+  {
+    label: "Audit & feuille de route",
+    items: ["Cartographie des processus et outils", "Opportunités d'automatisation & IA", "Chiffrage et priorisation (ROI)"],
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>`,
+  },
+  {
+    label: "Build no‑code / low‑code",
+    items: ["Airtable, Make, Webflow / WordPress", "Formulaires, CRM, facturation", "Connecteurs & API sur‑mesure"],
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+  },
+  {
+    label: "Apps & interfaces",
+    items: ["Sites vitrines & portails", "Interfaces graphiques & mobiles", "IoT & produits communicants"],
+    icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>`,
+  },
+];
+---
+<section id="services" class="max-w-6xl mx-auto px-6 py-20">
+  <p class="text-[10px] font-bold uppercase tracking-[3px] text-[var(--sky-light)] mb-2">Services</p>
+  <h2 class="text-4xl font-extrabold tracking-tight mb-3">
+    Offre <span class="text-gradient">modulaire</span>
+  </h2>
+  <p class="text-[var(--text-muted)] text-sm mb-10 max-w-lg">Adaptée à votre maturité digitale, de l'audit au produit fini.</p>
+
+  <div class="grid md:grid-cols-3 gap-4">
+    {services.map(({ label, items, icon }) => (
+      <div
+        class="card-hover flex flex-col rounded-2xl border p-6 cursor-default"
+        style="background: rgba(14,165,233,0.04); border-color: var(--border)"
+      >
+        <div
+          class="flex items-center justify-center w-11 h-11 rounded-xl mb-4 text-[var(--sky-light)]"
+          style="background: rgba(14,165,233,0.08); border: 1px solid rgba(14,165,233,0.18)"
+          set:html={icon}
+        />
+        <h3 class="font-bold text-white text-sm mb-3">{label}</h3>
+        <ul class="space-y-1.5">
+          {items.map((item) => (
+            <li class="text-[var(--text-muted)] text-xs before:content-['✔_'] before:text-[var(--sky-light)]">{item}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
