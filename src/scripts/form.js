@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const ko   = document.getElementById("contactKo");
   const tsEl = document.getElementById("formTs");
   if (!form) return;
+  if (!tsEl) return;
 
   tsEl.value = Date.now().toString();
 

@@ -9,6 +9,19 @@ export interface Testimonial {
   urlEntreprise: string | null;
 }
 
+interface AirtableRecord {
+  id: string;
+  fields: Record<string, unknown>;
+}
+
+function safeUrl(val: unknown): string | null {
+  if (typeof val !== "string") return null;
+  try {
+    const u = new URL(val);
+    return u.protocol === "https:" ? val : null;
+  } catch { return null; }
+}
+
 export async function fetchTestimonials(): Promise<Testimonial[]> {
   const apiKey = import.meta.env.AIRTABLE_API_KEY;
   const baseId = import.meta.env.AIRTABLE_BASE_ID;
@@ -32,14 +45,14 @@ export async function fetchTestimonials(): Promise<Testimonial[]> {
 
   const json = await res.json();
 
-  return (json.records ?? []).map((r: any): Testimonial => ({
+  return (json.records ?? []).map((r: AirtableRecord): Testimonial => ({
     id: r.id,
-    nom: r.fields["Nom"] ?? "",
-    poste: r.fields["Poste"] ?? "",
-    entreprise: r.fields["Entreprise"] ?? "",
-    citation: r.fields["Citation"] ?? "",
-    photoUrl: r.fields["Photo"]?.[0]?.url ?? null,
-    logoUrl: r.fields["Logo"]?.[0]?.url ?? null,
-    urlEntreprise: r.fields["URL entreprise"] ?? null,
+    nom: String(r.fields["Nom"] ?? ""),
+    poste: String(r.fields["Poste"] ?? ""),
+    entreprise: String(r.fields["Entreprise"] ?? ""),
+    citation: String(r.fields["Citation"] ?? ""),
+    photoUrl: (r.fields["Photo"] as Array<{url:string}>)?.[0]?.url ?? null,
+    logoUrl: (r.fields["Logo"] as Array<{url:string}>)?.[0]?.url ?? null,
+    urlEntreprise: safeUrl(r.fields["URL entreprise"]),
   }));
 }
