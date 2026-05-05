@@ -10,7 +10,7 @@ const show = testimonials.length > 0;
     Ils me font <span class="text-gradient">confiance</span>
   </h2>
 
-  <div class="overflow-hidden" id="carouselWrap">
+  <div class="overflow-hidden" id="carouselWrap" style="cursor:default">
     <div class="flex" id="carouselTrack" style="transition: transform 0.5s cubic-bezier(.4,0,.2,1)">
       {[...testimonials, ...testimonials].map((t) => (
         <div
@@ -104,7 +104,7 @@ const show = testimonials.length > 0;
     transitioning = true;
     current = idx;
     track!.style.transition = animated ? "transform .5s cubic-bezier(.4,0,.2,1)" : "none";
-    track!.style.transform = `translateX(-${current * visible * cardW()}px)`;
+    track!.style.transform = `translateX(-${current * cardW()}px)`;
     updateDots(current);
   }
 
@@ -123,8 +123,9 @@ const show = testimonials.length > 0;
     timer = setInterval(() => goTo(current + 1), 5000);
   }
 
-  wrap?.addEventListener("mouseenter", () => clearInterval(timer));
-  wrap?.addEventListener("mouseleave", startAuto);
+  const section = document.getElementById("testimonials");
+  section?.addEventListener("mouseenter", () => clearInterval(timer));
+  section?.addEventListener("mouseleave", startAuto);
 
   document.getElementById("prevBtn")?.addEventListener("click", () => { goTo(current <= 0 ? total - 1 : current - 1); startAuto(); });
   document.getElementById("nextBtn")?.addEventListener("click", () => { goTo(current + 1); startAuto(); });

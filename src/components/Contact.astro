@@ -19,7 +19,7 @@
     </div>
 
     <form id="contactForm" class="rounded-2xl border border-black/10 bg-white p-6 shadow-lg">
-      <input type="text" name="hp" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <input type="text" name="hp" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none!important;position:absolute;left:-9999px" />
       <input type="hidden" name="ts" id="formTs" />
 
       <div class="grid grid-cols-2 gap-3 mb-3">
@@ -75,4 +75,5 @@
   </div>
 </div>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="../scripts/form.js"></script>

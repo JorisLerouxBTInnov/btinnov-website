@@ -1,10 +1,11 @@
 ---
+const year = new Date().getFullYear();
 ---
 <footer class="border-t" style="border-color: var(--border)">
   <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[var(--text-subtle)]">
     <div class="flex items-center gap-3">
       <img src="/assets/logo.png" alt="BTInnov" width="22" height="22" class="rounded-md bg-white p-[2px] object-contain" />
-      <span>© 2025 Joris Leroux — BTInnov · 23 rue du Pavé, 49250 Beaufort-en-Vallée</span>
+      <span>© {year} Joris Leroux — BTInnov · 23 rue du Pavé, 49250 Beaufort-en-Vallée</span>
     </div>
     <a href="/legal" class="hover:text-[var(--sky-light)] transition-colors">Mentions légales</a>
   </div>
