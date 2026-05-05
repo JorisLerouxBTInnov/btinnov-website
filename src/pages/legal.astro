@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+<Base title="Mentions légales — BTInnov">
+  <Header />
+  <main class="max-w-3xl mx-auto px-6 py-20 text-[var(--text-muted)]">
+    <h1 class="text-3xl font-extrabold text-white mb-8">Mentions légales</h1>
+
+    <section id="editeur" class="mb-16">
+      <h2 class="text-2xl font-bold text-white mb-4 border-b border-white/20 pb-2">Éditeur du site</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <dl>
+          <dt class="text-white/60 text-sm">Raison sociale</dt>
+          <dd class="font-medium text-white mb-4">BTInnov — Entreprise individuelle (micro-entreprise)</dd>
+          <dt class="text-white/60 text-sm">Représentant</dt>
+          <dd class="font-medium text-white mb-4">Joris Leroux</dd>
+          <dt class="text-white/60 text-sm">Adresse</dt>
+          <dd class="font-medium text-white">23 rue du Pavé, 49250 Beaufort-en-Vallée, France</dd>
+        </dl>
+        <dl>
+          <dt class="text-white/60 text-sm">Email</dt>
+          <dd class="font-medium text-white mb-4"><a href="mailto:joris.leroux@btinnov.com" class="underline underline-offset-2 hover:text-sky-300">joris.leroux@btinnov.com</a></dd>
+          <dt class="text-white/60 text-sm">Téléphone</dt>
+          <dd class="font-medium text-white mb-4">06 42 07 12 66</dd>
+          <dt class="text-white/60 text-sm">SIREN/SIRET</dt>
+          <dd class="font-medium text-white">98837609100019</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="directeur" class="mb-16">
+      <h2 class="text-2xl font-bold text-white mb-4 border-b border-white/20 pb-2">Directeur de la publication</h2>
+      <p>Joris Leroux.</p>
+    </section>
+
+    <section id="hebergeur" class="mb-16">
+      <h2 class="text-2xl font-bold text-white mb-4 border-b border-white/20 pb-2">Hébergement</h2>
+      <p class="mb-0"><strong class="text-white">OVHcloud</strong></p>
+      <p class="mt-2">SAS au capital de 10 174 560 € — RCS Lille Métropole 424 761 419<br>2 rue Kellermann, 59100 Roubaix, France — <a href="https://www.ovhcloud.com" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-sky-300">ovhcloud.com</a></p>
+    </section>
+
+    <section id="pi" class="mb-16">
+      <h2 class="text-2xl font-bold text-white mb-4 border-b border-white/20 pb-2">Propriété intellectuelle</h2>
+      <p>L'ensemble des contenus (textes, images, graphismes, logo) présents sur ce site sont, sauf mention contraire, la propriété de BTInnov et ne peuvent être reproduits sans autorisation préalable.</p>
+    </section>
+
+    <section id="responsabilite" class="mb-16">
+      <h2 class="text-2xl font-bold text-white mb-4 border-b border-white/20 pb-2">Responsabilité</h2>
+      <p>Les informations communiquées sur ce site sont fournies à titre indicatif. BTInnov s'efforce d'en assurer l'exactitude mais ne saurait être tenu responsable des erreurs ou omissions.</p>
+    </section>
+
+    <section id="donnees" class="mb-16">
+      <h2 class="text-2xl font-bold text-white mb-4 border-b border-white/20 pb-2">Données personnelles</h2>
+      <p>Les données collectées via les formulaires du site (nom, email, message) sont utilisées uniquement pour répondre à vos demandes et ne sont ni revendues ni transmises à des tiers sans votre consentement, sauf obligation légale. Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et d'effacement de vos données. Pour l'exercer, contactez-nous à <a href="mailto:joris.leroux@btinnov.com" class="underline underline-offset-2 hover:text-sky-300">joris.leroux@btinnov.com</a>.</p>
+    </section>
+
+    <section id="cookies" class="mb-16">
+      <h2 class="text-2xl font-bold text-white mb-4 border-b border-white/20 pb-2">Cookies</h2>
+      <p>Le site peut utiliser des cookies de fonctionnement et, le cas échéant, des outils de mesure d'audience. Vous pouvez configurer votre navigateur pour les refuser.</p>
+    </section>
+
+    <section id="credits" class="mb-16">
+      <h2 class="text-2xl font-bold text-white mb-4 border-b border-white/20 pb-2">Crédits</h2>
+      <p>Design & développement : BTInnov.</p>
+    </section>
+
+    <section id="maj" class="mb-16">
+      <h2 class="text-2xl font-bold text-white mb-4 border-b border-white/20 pb-2">Mise à jour</h2>
+      <p class="text-sm text-white/60">Dernière mise à jour : 31/08/2025</p>
+    </section>
+  </main>
+  <Footer />
+</Base>
