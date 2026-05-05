@@ -1,0 +1,75 @@
+---
+---
+<section class="relative overflow-hidden" style="background: linear-gradient(160deg, var(--bg) 0%, var(--bg2) 55%, var(--bg) 100%)">
+  <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-[700px] h-[300px] pointer-events-none"
+       style="background: radial-gradient(ellipse, rgba(14,165,233,0.10), transparent 70%)"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-stretch">
+
+    <div class="flex flex-col justify-center">
+      <div class="inline-flex items-center gap-2 w-fit mb-5 px-3 py-1 rounded-full border text-[10px] font-semibold uppercase tracking-[2px] text-[#7dd3fc]"
+           style="background: rgba(14,165,233,0.08); border-color: rgba(14,165,233,0.22)">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--sky-light)]"></span>
+        Beacon of Technology &amp; Innovation
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-5">
+        Accélérez vos projets<br>
+        <span class="text-gradient">IA &amp; No‑Code</span>
+      </h1>
+
+      <p class="text-[var(--text-muted)] text-base max-w-xl mb-8 leading-relaxed">
+        Conseil, pilotage et développement d'outils sur‑mesure pour startups et PME :
+        automatisations, interfaces web &amp; mobiles, et produits connectés (IoT).
+      </p>
+
+      <div class="flex flex-wrap gap-3 mb-6">
+        <a
+          href="#contact"
+          class="px-5 py-3 rounded-full font-semibold text-white text-sm"
+          style="background: linear-gradient(135deg, var(--sky), var(--sky-light)); animation: glow-pulse 2.4s ease-in-out infinite;"
+          onmouseenter="this.style.animation='none'; this.style.transform='translateY(-2px) scale(1.02)'; this.style.boxShadow='0 6px 22px rgba(14,165,233,0.4)'"
+          onmouseleave="this.style.animation='glow-pulse 2.4s ease-in-out infinite'; this.style.transform=''; this.style.boxShadow=''"
+        >
+          Parler de votre projet
+        </a>
+        <a
+          href="/assets/BTInnov_Plaquette.pdf"
+          class="px-5 py-3 rounded-full text-sm font-semibold text-[#cbd5e1] border transition-all hover:border-[rgba(14,165,233,0.3)] hover:bg-[rgba(14,165,233,0.06)]"
+          style="background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.12)"
+        >
+          Télécharger la plaquette
+        </a>
+      </div>
+
+      <div class="flex flex-wrap gap-5 text-sm text-[var(--text-subtle)]">
+        <span>✔ Micro-entreprise · France</span>
+        <span>✔ À distance</span>
+      </div>
+    </div>
+
+    <div class="flex">
+      <div class="flex flex-col w-full rounded-2xl border p-7"
+           style="background: rgba(14,165,233,0.05); border-color: rgba(14,165,233,0.16)">
+        <h2 class="text-base font-bold text-white mb-5">Mes compétences</h2>
+        <div class="grid grid-cols-2 gap-3 flex-1">
+          {[
+            { title: "Automatisation", desc: "Make, Airtable, APIs, workflows" },
+            { title: "IA appliquée",    desc: "Agents, copilotes, GPT" },
+            { title: "Produits & MVP", desc: "Sites, apps, interfaces, IoT" },
+            { title: "Coordination",   desc: "Pilotage multi‑métiers" },
+          ].map(({ title, desc }) => (
+            <div
+              class="card-hover flex flex-col justify-center rounded-xl border p-4 cursor-default"
+              style="background: rgba(14,165,233,0.06); border-color: rgba(14,165,233,0.10)"
+            >
+              <p class="text-[var(--sky-light)] text-xs font-bold mb-1">{title}</p>
+              <p class="text-[var(--text-subtle)] text-[11px]">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
