@@ -1,0 +1,135 @@
+---
+import { fetchTestimonials } from "../lib/airtable";
+const testimonials = await fetchTestimonials();
+const show = testimonials.length > 0;
+---
+{show && (
+<section id="testimonials" class="max-w-6xl mx-auto px-6 py-20">
+  <p class="text-[10px] font-bold uppercase tracking-[3px] text-[var(--sky-light)] mb-2">Témoignages</p>
+  <h2 class="text-4xl font-extrabold tracking-tight mb-10">
+    Ils me font <span class="text-gradient">confiance</span>
+  </h2>
+
+  <div class="overflow-hidden" id="carouselWrap">
+    <div class="flex" id="carouselTrack" style="transition: transform 0.5s cubic-bezier(.4,0,.2,1)">
+      {[...testimonials, ...testimonials].map((t) => (
+        <div
+          class="shrink-0 mr-5 relative"
+          style="width: calc(50% - 10px); background: rgba(255,255,255,0.02); border-left: 3px solid rgba(14,165,233,0.4); border-radius: 0 14px 14px 0; padding: 28px 26px"
+        >
+          <span class="absolute top-3 right-4 text-7xl leading-none font-serif pointer-events-none select-none"
+                style="color: rgba(14,165,233,0.08)">&ldquo;</span>
+          <div class="text-[var(--sky-light)] tracking-[3px] text-xs mb-3">★★★★★</div>
+          <p class="text-[var(--text-muted)] text-sm leading-[1.8] mb-5 italic">&ldquo;{t.citation}&rdquo;</p>
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              {t.photoUrl
+                ? <img src={t.photoUrl} alt={t.nom} width="44" height="44" class="w-11 h-11 rounded-full object-cover border" style="border-color: var(--border)" />
+                : <div class="w-11 h-11 rounded-full flex items-center justify-center text-lg shrink-0" style="background: rgba(14,165,233,0.12); border: 1px solid var(--border)">👤</div>
+              }
+              <div>
+                <p class="text-sm font-semibold text-[#e2e8f0]">{t.nom}</p>
+                <p class="text-xs text-[var(--text-subtle)]">{t.poste} · {t.entreprise}</p>
+              </div>
+            </div>
+            {t.urlEntreprise && (
+              <a
+                href={t.urlEntreprise}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="shrink-0 h-7 px-3 rounded-lg flex items-center text-xs text-[var(--text-subtle)] transition-all hover:text-[var(--sky-light)]"
+                style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10)"
+              >
+                {t.logoUrl
+                  ? <img src={t.logoUrl} alt={t.entreprise} class="h-4 max-w-[64px] object-contain" />
+                  : t.entreprise
+                }
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="flex items-center justify-center gap-3 mt-7">
+    <button id="prevBtn" aria-label="Précédent"
+      class="w-10 h-10 rounded-full flex items-center justify-center text-[var(--sky-light)] transition-all hover:scale-105"
+      style="background: rgba(14,165,233,0.08); border: 1px solid rgba(14,165,233,0.2)">&#8592;</button>
+    <div class="flex gap-1.5" id="carouselDots">
+      {testimonials.map((_, i) => (
+        <button
+          class:list={["dot rounded-full transition-all duration-300", i === 0 ? "w-5 h-1.5 bg-[var(--sky-light)]" : "w-1.5 h-1.5 bg-white/20"]}
+          data-index={i}
+          aria-label={`Aller au témoignage ${i + 1}`}
+        />
+      ))}
+    </div>
+    <button id="nextBtn" aria-label="Suivant"
+      class="w-10 h-10 rounded-full flex items-center justify-center text-[var(--sky-light)] transition-all hover:scale-105"
+      style="background: rgba(14,165,233,0.08); border: 1px solid rgba(14,165,233,0.2)">&#8594;</button>
+  </div>
+</section>
+)}
+
+<script>
+(function () {
+  const track = document.getElementById("carouselTrack") as HTMLElement | null;
+  if (!track) return;
+  const wrap = document.getElementById("carouselWrap");
+  const dots = document.querySelectorAll<HTMLElement>("#carouselDots .dot");
+  const total = dots.length;
+  const visible = 2;
+  let current = 0;
+  let timer: ReturnType<typeof setInterval>;
+  let transitioning = false;
+
+  function cardW(): number {
+    const c = track!.querySelector<HTMLElement>("div[class*='shrink-0']");
+    return c ? c.offsetWidth + 20 : 0;
+  }
+
+  function updateDots(idx: number): void {
+    dots.forEach((d, i) => {
+      const active = i === idx % total;
+      d.classList.toggle("w-5", active);
+      d.classList.toggle("bg-[var(--sky-light)]", active);
+      d.classList.toggle("w-1.5", !active);
+      d.classList.toggle("bg-white/20", !active);
+    });
+  }
+
+  function goTo(idx: number, animated = true): void {
+    if (transitioning) return;
+    transitioning = true;
+    current = idx;
+    track!.style.transition = animated ? "transform .5s cubic-bezier(.4,0,.2,1)" : "none";
+    track!.style.transform = `translateX(-${current * visible * cardW()}px)`;
+    updateDots(current);
+  }
+
+  track.addEventListener("transitionend", () => {
+    transitioning = false;
+    if (current >= total) {
+      current = 0;
+      track!.style.transition = "none";
+      track!.style.transform = "translateX(0)";
+      updateDots(0);
+    }
+  });
+
+  function startAuto(): void {
+    clearInterval(timer);
+    timer = setInterval(() => goTo(current + 1), 5000);
+  }
+
+  wrap?.addEventListener("mouseenter", () => clearInterval(timer));
+  wrap?.addEventListener("mouseleave", startAuto);
+
+  document.getElementById("prevBtn")?.addEventListener("click", () => { goTo(current <= 0 ? total - 1 : current - 1); startAuto(); });
+  document.getElementById("nextBtn")?.addEventListener("click", () => { goTo(current + 1); startAuto(); });
+  dots.forEach((d, i) => d.addEventListener("click", () => { goTo(i); startAuto(); }));
+
+  startAuto();
+})();
+</script>
