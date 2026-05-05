@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --sky: #0ea5e9;
+  --sky-light: #38bdf8;
+  --sky-muted: rgba(14, 165, 233, 0.15);
+  --bg: #060d1a;
+  --bg2: #0a1628;
+  --border: rgba(14, 165, 233, 0.12);
+  --text: #fff;
+  --text-muted: rgba(255, 255, 255, 0.55);
+  --text-subtle: rgba(255, 255, 255, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Glow pulse — CTA principal uniquement */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+  50% { box-shadow: 0 0 0 7px rgba(14, 165, 233, 0.16), 0 0 24px rgba(14, 165, 233, 0.1); }
+}
+
+/* Gradient text utilitaire */
+.text-gradient {
+  background: linear-gradient(90deg, var(--sky-light), #bae6fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hover lift — cartes interactives */
+.card-hover {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.card-hover:hover {
+  transform: translateY(-5px);
+  border-color: rgba(14, 165, 233, 0.4);
+  box-shadow: 0 12px 32px rgba(14, 165, 233, 0.1);
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
