@@ -1,0 +1,46 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "BTInnov — Beacon of Technology & Innovation",
+  description = "Consultant IA & No-Code. Développement applicatif, automatisation des processus, coordination technique pour startups et PME.",
+} = Astro.props;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Joris Leroux | BTInnov" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/assets/logo.png" />
+    <meta name="og:site_name" content="BTInnov — Joris Leroux" />
+    <link rel="icon" href="/assets/logo.png" type="image/png" />
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Joris Leroux",
+      "jobTitle": "Consultant IA & No-Code",
+      "worksFor": { "@type": "Organization", "name": "BTInnov" },
+      "url": "https://btinnov.com",
+      "email": "mailto:contact@btinnov.com",
+      "image": "https://btinnov.com/assets/moi.jpeg"
+    }
+    </script>
+    <style>
+      @import "../styles/global.css";
+    </style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
