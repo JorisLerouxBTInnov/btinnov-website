@@ -1,0 +1,45 @@
+---
+const blocks = [
+  {
+    title: "BTInnov, c'est avant tout un homme",
+    text: "Derrière BTInnov, une personne animée par des valeurs fortes et un goût sincère pour l'accompagnement humain. La technologie n'a de sens que si elle sert les personnes et leurs projets.",
+  },
+  {
+    title: "Mes valeurs",
+    text: "Écoute, transparence, éthique et pragmatisme guident chacune de mes décisions. La confiance se construit dans la durée, comme au sein d'une famille.",
+  },
+  {
+    title: "Ce qui m'anime",
+    text: "Curieux et touche-à-tout, orienté do it yourself. La musique nourrit ma créativité, le sport m'apporte persévérance et esprit d'équipe.",
+  },
+];
+---
+<section id="about" class="max-w-6xl mx-auto px-6 py-20 border-t" style="border-color: var(--border)">
+  <div class="grid md:grid-cols-2 gap-12 items-stretch">
+    <div class="rounded-2xl overflow-hidden border min-h-[400px]" style="border-color: var(--border)">
+      <img
+        src="/assets/moi.jpeg"
+        alt="Joris Leroux — Fondateur BTInnov"
+        class="w-full h-full object-cover object-top"
+      />
+    </div>
+    <div class="flex flex-col">
+      <p class="text-[10px] font-bold uppercase tracking-[3px] text-[var(--sky-light)] mb-2">À propos</p>
+      <h2 class="text-4xl font-extrabold tracking-tight mb-6">
+        Joris Leroux<br>
+        <span class="text-gradient">Fondateur BTInnov</span>
+      </h2>
+      <div class="flex flex-col gap-3 flex-1">
+        {blocks.map(({ title, text }) => (
+          <div
+            class="flex-1 flex flex-col justify-center rounded-2xl border p-6 transition-colors hover:border-[rgba(14,165,233,0.25)]"
+            style="background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.07)"
+          >
+            <h3 class="font-bold text-white mb-2" style="font-size: 16px">{title}</h3>
+            <p class="text-[var(--text-muted)] leading-relaxed" style="font-size: 14px">{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
